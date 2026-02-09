@@ -10,8 +10,7 @@ const WSPATH = process.env.WSPATH || `api/v1/user?token=${UUID.slice(0, 8)}&lang
 const uuid = UUID.replace(/-/g, '');
 
 const httpServer = http.createServer((req, res) => {
-  res.writeHead(204);
-  res.end();
+  req.socket.destroy();
 });
 
 const wss = new WebSocket.Server({ server: httpServer });
